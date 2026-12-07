@@ -1,0 +1,6 @@
+{
+  "name": "StudentMarket KG",
+  "description": "Campus-first marketplace platform for students and residents across Kyrgyzstan with verified student badges, real-time messaging, multi-step listing publishing, and admin governance.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

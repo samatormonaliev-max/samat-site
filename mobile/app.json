@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "StudentMarket KG",
+    "slug": "studentmarket-kg",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#080D0B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "kg.studentmarket.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture photos of items you want to sell on StudentMarket KG.",
+        "NSPhotoLibraryUsageDescription": "Select product photos from your gallery."
+      }
+    },
+    "android": {
+      "package": "kg.studentmarket.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#080D0B"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow StudentMarket KG to take photos for your listings."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow StudentMarket KG to select product photos from your library."
+        }
+      ],
+      "expo-notifications",
+      "expo-secure-store"
+    ]
+  }
+}

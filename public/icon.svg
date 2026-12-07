@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#080D0B"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="#111916" stroke="#10B981" stroke-opacity="0.35" stroke-width="8"/>
+  <!-- Minimalist Campus Bag & Cap Emblem -->
+  <path d="M180 186V162C180 120.026 214.026 86 256 86C297.974 86 332 120.026 332 162V186" stroke="#10B981" stroke-width="26" stroke-linecap="round"/>
+  <rect x="128" y="186" width="256" height="222" rx="44" fill="#10B981"/>
+  <path d="M196 274L256 244L316 274L256 304L196 274Z" fill="#080D0B"/>
+  <path d="M214 294V330C214 342 232 354 256 354C280 354 298 342 298 330V294" stroke="#080D0B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="348" cy="146" r="22" fill="#FACC15"/>
+</svg>

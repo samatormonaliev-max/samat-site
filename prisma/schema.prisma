@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum VerificationStatus {
+  NONE
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum ProductCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+}
+
+enum ProductStatus {
+  ACTIVE
+  SOLD
+  REMOVED
+}
+
+enum ReportStatus {
+  PENDING
+  RESOLVED
+  DISMISSED
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  name               String
+  email              String             @unique
+  passwordHash       String
+  role               UserRole           @default(USER)
+  avatarUrl          String?
+  city               String
+  university         String?
+  bio                String?
+  phone              String?
+  isStudentVerified  Boolean            @default(false)
+  verificationStatus VerificationStatus @default(NONE)
+  studentIdNote      String?
+  paymentQrUrl       String?
+  suspended          Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  products           Product[]
+  favorites          Favorite[]
+  buyerChats         Conversation[]     @relation("BuyerConversations")
+  sellerChats        Conversation[]     @relation("SellerConversations")
+  messages           Message[]
+  ratingsGiven       Rating[]           @relation("ReviewerRatings")
+  ratingsReceived    Rating[]           @relation("SellerRatings")
+  reports            Report[]
+  pushTokens         PushToken[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  nameEn   String
+  nameRu   String
+  nameKy   String
+  icon     String
+  order    Int       @default(0)
+  active   Boolean   @default(true)
+  products Product[]
+}
+
+model Product {
+  id             String           @id @default(cuid())
+  title          String
+  description    String
+  priceKgs       Int
+  condition      ProductCondition
+  city           String
+  locationDetail String
+  paymentQrUrl   String?
+  autoRotate     Boolean          @default(true)
+  status         ProductStatus    @default(ACTIVE)
+  views          Int              @default(0)
+  sellerId       String
+  seller         User             @relation(fields: [sellerId], references: [id])
+  categorySlug   String
+  category       Category         @relation(fields: [categorySlug], references: [slug])
+  images         ProductImage[]
+  favorites      Favorite[]
+  conversations  Conversation[]
+  ratings        Rating[]
+  reports        Report[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  order     Int     @default(0)
+}
+
+model Favorite {
+  userId    String
+  productId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, productId])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  productId String
+  product   Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  buyerId   String
+  buyer     User      @relation("BuyerConversations", fields: [buyerId], references: [id])
+  sellerId  String
+  seller    User      @relation("SellerConversations", fields: [sellerId], references: [id])
+  messages  Message[]
+  updatedAt DateTime  @updatedAt
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id])
+  text           String
+  imageUrl       String?
+  isRead         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+}
+
+model Rating {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sellerId   String
+  seller     User     @relation("SellerRatings", fields: [sellerId], references: [id])
+  reviewerId String
+  reviewer   User     @relation("ReviewerRatings", fields: [reviewerId], references: [id])
+  score      Int
+  comment    String
+  createdAt  DateTime @default(now())
+}
+
+model Report {
+  id         String       @id @default(cuid())
+  productId  String
+  product    Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  reporterId String
+  reporter   User         @relation(fields: [reporterId], references: [id])
+  reason     String
+  details    String
+  status     ReportStatus @default(PENDING)
+  createdAt  DateTime     @default(now())
+}
+
+model PushToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+}
